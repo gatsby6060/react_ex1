@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function ProductAdd() {
+    const navigate = useNavigate();
     let nameRef = useRef(null); //useRef는 DOM을 잡거나, 리렌더 없이 값을 유지할 때 사용 (그냥 let방식은 리렌더시 완전히 초기화됨)
     let priceRef = useRef(null); //리렌더 없이 화면 유지할 때 사용 
     let [price, setPrice] = useState(); //useState는 값이 바뀌면 화면을 다시 그려야 할 때 사용
@@ -34,8 +36,9 @@ function ProductAdd() {
         })
             .then(res => res.json())
             .then(data => {
-                alert("제품추가 되었습니다.");
+                alert("제품추가 저장되었습니다.");
                 // location.href = "product-list.html";
+                navigate("/product/list");
             })
 
     }
